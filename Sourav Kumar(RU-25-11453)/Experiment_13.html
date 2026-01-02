@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Functions & Scope</title>
+</head>
+<body>
+<h2>JavaScript Functions & Scope</h2>
+<script>
+function addNumbers(a, b) {
+    return a + b;
+}
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+function scopeTest() {
+    document.write("<br><b>Scope Demonstration:</b><br>");
+    var x = 10;
+    let y = 20;
+    const z = 30;
+    document.write("Inside function → var x = " + x + "<br>");
+    document.write("Inside function → let y = " + y + "<br>");
+    document.write("Inside function → const z = " + z + "<br>");
+    if (true) {
+        var x = 50;
+        let y = 60;
+        const z = 70;
+        document.write("Inside IF block → var x = " + x + "<br>");
+        document.write("Inside IF block → let y = " + y + "<br>");
+        document.write("Inside IF block → const z = " + z + "<br>");
+    }
+    document.write("After IF block → var x = " + x + "<br>");
+    document.write("After IF block → let y = 20<br>");
+    document.write("After IF block → const z = 30<br>");
+}
+document.write("<b>Addition Function:</b><br>");
+document.write("10 + 5 = " + addNumbers(10, 5) + "<br>");
+document.write("<br><b>Greeting Function:</b><br>");
+document.write(greet("Sourav") + "<br>");
+scopeTest();
+</script>
+</body>
+</html>

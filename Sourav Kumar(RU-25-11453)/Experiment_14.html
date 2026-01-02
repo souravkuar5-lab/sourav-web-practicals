@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+<h2>HTML Form Validation</h2>
+<form onsubmit="return validateForm()">
+   
+    <label>Name:</label><br>
+    <input type="text" id="name" oninput="clearError('nameError')">
+    <span id="nameError" style="color:red;"></span>
+    <br><br>
+    <label>Email:</label><br>
+    <input type="text" id="email" oninput="clearError('emailError')">
+    <span id="emailError" style="color:red;"></span>
+    <br><br>
+    <label>Password:</label><br>
+    <input type="password" id="password" oninput="clearError('passError')">
+    <span id="passError" style="color:red;"></span>
+    <br><br>
+    <button type="submit">Submit</button>
+</form>
+<script>
+function clearError(id) {
+    document.getElementById(id).innerHTML = "";
+}
+function validateForm() {
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let valid = true;
+    if (name === "") {
+        document.getElementById("nameError").innerHTML = "Name is required!";
+        valid = false;
+    }
+    if (email === "" || !email.includes("@")) {
+        document.getElementById("emailError").innerHTML = "Enter a valid email!";
+        valid = false;
+    }
+    if (password.length < 6) {
+        document.getElementById("passError").innerHTML = "Password must be 6+ characters!";
+        valid = false;
+    }
+    if (!valid) {
+        alert("Form has errors! Please fix them.");
+        return false;
+    }
+    alert("Form submitted successfully!");
+    return true;
+}
+</script>
+</body>
+</html>
